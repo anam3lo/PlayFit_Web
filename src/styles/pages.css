@@ -1,0 +1,454 @@
+/* Estilos específicos para páginas fora do App Router */
+
+/* Importar o CSS global */
+@import '../app/globals.css';
+
+/* Definir variáveis CSS para as fontes */
+:root {
+  --font-lilita-one: 'Lilita One', cursive;
+  --font-roboto: 'Roboto', Arial, Helvetica, sans-serif;
+}
+
+/* Garantir que as classes personalizadas tenham prioridade */
+.container-main {
+  min-height: 100vh !important;
+  background-color: #FFFFFF !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 1rem !important;
+}
+
+.container-content {
+  width: 100% !important;
+  max-width: 400px !important;
+  text-align: center !important;
+}
+
+/* LILITA ONE - Logotipos e Títulos Principais */
+.title-main {
+  font-family: var(--font-lilita-one), cursive !important;
+  font-size: 32px !important;
+  color: #000000 !important;
+  margin-bottom: 1.5rem !important;
+}
+
+.title-section {
+  font-family: var(--font-lilita-one), cursive !important;
+  font-size: 1.5rem !important;
+  color: #000000 !important;
+  margin-bottom: 1rem !important;
+}
+
+.logo {
+  font-family: var(--font-lilita-one), cursive !important;
+  font-size: 1.5rem !important;
+  color: #000000 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+}
+
+/* ROBOTO - Subtítulos, Textos Auxiliares e Placeholders */
+.subtitle {
+  font-family: var(--font-roboto), Arial, Helvetica, sans-serif !important;
+  font-size: 1.125rem !important;
+  color: #333333 !important;
+  margin-bottom: 1rem !important;
+}
+
+.text-secondary {
+  font-family: var(--font-roboto), Arial, Helvetica, sans-serif !important;
+  font-size: 1rem !important;
+  color: #333333 !important;
+  margin-bottom: 1.5rem !important;
+}
+
+.text-small {
+  font-family: var(--font-roboto), Arial, Helvetica, sans-serif !important;
+  font-size: 0.875rem !important;
+  color: #6B7280 !important;
+}
+
+.text-link {
+  font-family: var(--font-roboto), Arial, Helvetica, sans-serif !important;
+  font-size: 0.875rem !important;
+  color: #2563EB !important;
+  text-decoration: underline !important;
+}
+
+/* As regras de fontes estão no arquivo global-fonts.css */
+
+.btn-primary {
+  width: 100% !important;
+  height: 3rem !important;
+  color: #FFFFFF !important;
+  font-family: var(--font-roboto), Arial, Helvetica, sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 1rem !important;
+  border-radius: 0.5rem !important;
+  transition: all 0.2s !important;
+  background-color: #FF4B4B !important;
+  border: none !important;
+  cursor: pointer !important;
+}
+
+.btn-primary:hover {
+  background-color: #E53E3E !important;
+}
+
+.btn-secondary {
+  width: 100% !important;
+  height: 3rem !important;
+  color: #FFFFFF !important;
+  font-family: var(--font-roboto), Arial, Helvetica, sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 1rem !important;
+  border-radius: 0.5rem !important;
+  transition: all 0.2s !important;
+  background-color: #4A90E2 !important;
+  border: none !important;
+  cursor: pointer !important;
+}
+
+.btn-secondary:hover {
+  background-color: #3182CE !important;
+}
+
+.btn-social {
+  width: 100% !important;
+  height: 3rem !important;
+  background-color: #FFFFFF !important;
+  border: 1px solid #E5E7EB !important;
+  color: #374151 !important;
+  font-family: var(--font-roboto), Arial, Helvetica, sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 1rem !important;
+  border-radius: 0.5rem !important;
+  transition: all 0.2s !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.75rem !important;
+  cursor: pointer !important;
+}
+
+.btn-social:hover {
+  background-color: #F9FAFB !important;
+}
+
+.input-field {
+  width: 100% !important;
+  height: 3rem !important;
+  padding: 0.75rem 1rem !important;
+  border: 1px solid #E5E7EB !important;
+  border-radius: 0.5rem !important;
+  font-family: var(--font-roboto), Arial, Helvetica, sans-serif !important;
+  font-size: 0.875rem !important;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+  transition: all 0.2s !important;
+}
+
+.input-field:focus {
+  outline: none !important;
+  border-color: #3B82F6 !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1) !important;
+}
+
+.input-field::placeholder {
+  color: #9CA3AF !important;
+}
+
+.input-password {
+  position: relative !important;
+}
+
+.input-password input {
+  padding-right: 3rem !important;
+}
+
+.password-toggle {
+  position: absolute !important;
+  right: 0.75rem !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  color: #9CA3AF !important;
+  cursor: pointer !important;
+  background: none !important;
+  border: none !important;
+  font-size: 1rem !important;
+}
+
+.password-toggle:hover {
+  color: #6B7280 !important;
+}
+
+.separator {
+  display: flex !important;
+  align-items: center !important;
+  margin: 1.5rem 0 !important;
+}
+
+.separator-line {
+  flex: 1 !important;
+  border-top: 1px solid #E5E7EB !important;
+}
+
+.separator-text {
+  padding: 0 1rem !important;
+  font-family: var(--font-roboto), Arial, Helvetica, sans-serif !important;
+  font-size: 0.875rem !important;
+  color: #6B7280 !important;
+}
+
+/* Layout específico para páginas */
+.page-container {
+  min-height: 100vh !important;
+  background-color: #FFFFFF !important;
+}
+
+.page-content {
+  max-width: 80rem !important;
+  margin: 0 auto !important;
+  padding: 1.5rem 1rem !important;
+}
+
+/* Header */
+.header {
+  background-color: #FFFFFF !important;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+  border-bottom: 1px solid #E5E7EB !important;
+  padding: 1rem !important;
+}
+
+.header-content {
+  max-width: 80rem !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.logo {
+  font-family: var(--font-lilita-one), cursive !important;
+  font-size: 1.5rem !important;
+  color: #000000 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+}
+
+/* Navegação */
+.nav-pills {
+  display: flex !important;
+  gap: 0.5rem !important;
+}
+
+.nav-pill {
+  padding: 0.5rem 1rem !important;
+  background-color: #F5F5F5 !important;
+  color: #333333 !important;
+  font-family: var(--font-roboto), Arial, Helvetica, sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+  border-radius: 9999px !important;
+  transition: all 0.2s !important;
+  cursor: pointer !important;
+  border: none !important;
+}
+
+.nav-pill:hover {
+  background-color: #E5E7EB !important;
+}
+
+/* Seções */
+.section {
+  margin-bottom: 2rem !important;
+}
+
+.section-title {
+  font-family: var(--font-lilita-one), cursive !important;
+  font-size: 1.5rem !important;
+  color: #000000 !important;
+  margin-bottom: 1rem !important;
+}
+
+.section-content {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1rem !important;
+}
+
+/* Grid layouts */
+.grid-3-cols {
+  display: grid !important;
+  grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  gap: 1.5rem !important;
+}
+
+@media (min-width: 768px) {
+  .grid-3-cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Status badges */
+.status-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 0.25rem 0.75rem !important;
+  border-radius: 9999px !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+}
+
+.status-scheduled {
+  background-color: #FEE2E2 !important;
+  color: #991B1B !important;
+}
+
+.status-completed {
+  background-color: #DCFCE7 !important;
+  color: #166534 !important;
+}
+
+/* Avatar */
+.avatar {
+  width: 2.5rem !important;
+  height: 2.5rem !important;
+  border-radius: 9999px !important;
+  background-color: #E5E7EB !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 1.125rem !important;
+}
+
+/* Cards */
+.card {
+  background-color: #FFFFFF !important;
+  border-radius: 16px !important;
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1) !important;
+  border: 2px solid #C4C4C4 !important;
+  padding: 1rem !important;
+  transition: all 0.2s ease !important;
+}
+
+.card:hover {
+  border-color: #A0A0A0 !important;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.15) !important;
+  transform: translateY(-1px) !important;
+}
+
+.card-horizontal {
+  background-color: #FFFFFF !important;
+  border-radius: 16px !important;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+  border: 1px solid #F3F4F6 !important;
+  padding: 1rem !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 1rem !important;
+}
+
+.carousel .card-horizontal {
+  border-radius: 16px !important;
+  border: 2px solid #C4C4C4 !important;
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1) !important;
+  margin-right: 1rem !important;
+}
+
+.carousel .card {
+  border-radius: 16px !important;
+  border: 2px solid #C4C4C4 !important;
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1) !important;
+  margin-right: 1rem !important;
+}
+
+/* Agenda de práticas - datas individuais */
+.date-item {
+  padding: 0.5rem !important;
+  border: 1px solid #D1D5DB !important;
+  border-radius: 0.5rem !important;
+  text-align: center !important;
+  font-size: 0.75rem !important;
+  transition: all 0.2s !important;
+}
+
+.date-item.active {
+  background-color: #FF4B4B !important;
+  border-color: #FF4B4B !important;
+  color: #FFFFFF !important;
+  position: relative !important;
+}
+
+.date-item.active::after {
+  content: '' !important;
+  position: absolute !important;
+  top: -2px !important;
+  right: -2px !important;
+  width: 8px !important;
+  height: 8px !important;
+  background-color: #DC2626 !important;
+  border-radius: 50% !important;
+}
+
+/* Itens individuais do ranking e mural */
+.ranking-item, .message-item {
+  padding: 0.75rem !important;
+  border: 1px solid #E5E7EB !important;
+  border-radius: 0.5rem !important;
+  transition: all 0.2s !important;
+}
+
+.ranking-item:hover, .message-item:hover {
+  border-color: #D1D5DB !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1) !important;
+}
+
+.btn-card {
+  height: 2rem !important;
+  padding: 0 1rem !important;
+  color: #FFFFFF !important;
+  font-family: var(--font-roboto), Arial, Helvetica, sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+  border-radius: 0.5rem !important;
+  transition: all 0.2s !important;
+  background-color: #FF4B4B !important;
+  border: none !important;
+  cursor: pointer !important;
+}
+
+.btn-card:hover {
+  background-color: #E53E3E !important;
+}
+
+.btn-outline {
+  height: 2rem !important;
+  padding: 0 1rem !important;
+  background-color: #FFFFFF !important;
+  border: 1px solid #FF4B4B !important;
+  color: #FF4B4B !important;
+  font-family: var(--font-roboto), Arial, Helvetica, sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+  border-radius: 0.5rem !important;
+  transition: all 0.2s !important;
+  cursor: pointer !important;
+}
+
+.btn-outline:hover {
+  background-color: #FEF2F2 !important;
+}
+
+.link-primary {
+  font-family: var(--font-roboto), Arial, Helvetica, sans-serif !important;
+  font-size: 0.875rem !important;
+  color: #2563EB !important;
+  text-decoration: underline !important;
+}
+
+.link-primary:hover {
+  text-decoration: underline !important;
+}

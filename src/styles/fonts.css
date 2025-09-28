@@ -1,0 +1,55 @@
+/* Importar as fontes do Google Fonts diretamente */
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Roboto:wght@300;400;500;700&display=swap');
+
+/* Debug: Verificar se as fontes foram carregadas */
+body::before {
+  content: "Fontes carregadas: Lilita One e Roboto";
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: #000;
+  color: #fff;
+  padding: 5px;
+  font-size: 12px;
+  z-index: 9999;
+  display: none; /* Remover esta linha para ativar o debug */
+}
+
+/* Definir as variáveis CSS para as fontes */
+:root {
+  --font-lilita-one: 'Lilita One', cursive;
+  --font-roboto: 'Roboto', Arial, Helvetica, sans-serif;
+}
+
+/* Aplicar as fontes globalmente */
+body {
+  font-family: var(--font-roboto);
+}
+
+/* LILITA ONE - Logotipos e Títulos Principais */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-lilita-one) !important;
+  font-weight: normal !important;
+}
+
+/* ROBOTO - Subtítulos, Textos Auxiliares e Placeholders */
+p, span, div, a, button, input, textarea, select {
+  font-family: var(--font-roboto) !important;
+}
+
+/* Garantir que títulos específicos usem Lilita One */
+.title-main, .title-section, .logo {
+  font-family: var(--font-lilita-one) !important;
+  font-weight: normal !important;
+}
+
+/* Garantir que textos específicos usem Roboto */
+.subtitle, .text-secondary, .text-small, .text-link {
+  font-family: var(--font-roboto) !important;
+}
+
+/* Placeholders em Roboto */
+input::placeholder, textarea::placeholder {
+  font-family: var(--font-roboto) !important;
+  color: #9CA3AF !important;
+}

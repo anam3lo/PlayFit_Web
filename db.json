@@ -1,0 +1,30 @@
+{
+  "usuarios": [
+    { "id": 1, "nome": "Alice Campos", "email": "alice@email.com", "senha": "123456", "tipo": "aluno" },
+    { "id": 2, "nome": "Prof. Cecília", "email": "cecilia@email.com", "senha": "123456", "tipo": "professor" }
+  ],
+  "aulas": [
+    { "id": 1, "titulo": "Ginástica Olímpica", "professor": "Professora Cecília", "data": "2025-05-06", "hora": "14:00", "local": "Ginásio 7", "status": "Agendada" },
+    { "id": 2, "titulo": "Futebol", "professor": "Prof. João", "data": "2025-05-08", "hora": "16:00", "local": "Quadra 2", "status": "Agendada" },
+    { "id": 3, "titulo": "Basquete", "professor": "Prof. Maria", "data": "2025-05-10", "hora": "15:00", "local": "Quadra 1", "status": "Agendada" },
+    { "id": 4, "titulo": "Vôlei", "professor": "Prof. Carlos", "data": "2025-05-12", "hora": "17:00", "local": "Quadra 3", "status": "Agendada" },
+    { "id": 5, "titulo": "Natação", "professor": "Prof. Ana", "data": "2025-05-14", "hora": "13:00", "local": "Piscina", "status": "Agendada" }
+  ],
+  "desafios": [
+    { "id": 1, "titulo": "Set de embaixadinhas", "descricao": "Mostre suas habilidades com a bola! Faça o máximo de embaixadinhas sem deixar cair e marque pontos para sua turma. Desafio online, participe!", "categoria": "Futebol", "nivel": "Básico" },
+    { "id": 2, "titulo": "Corrida de resistência", "descricao": "Teste seu fôlego e resistência! Veja quem corre mais tempo sem parar.", "categoria": "Atletismo", "nivel": "Intermediário" },
+    { "id": 3, "titulo": "Aquecimento com agilidade", "descricao": "Desafio de coordenação e velocidade para aquecer o corpo.", "categoria": "Ginástica", "nivel": "Básico" },
+    { "id": 4, "titulo": "Desafio de equilíbrio", "descricao": "Teste seu equilíbrio com obstáculos e desafios de coordenação.", "categoria": "Ginástica", "nivel": "Avançado" },
+    { "id": 5, "titulo": "Circuito de força", "descricao": "Circuito funcional para desenvolver força e resistência muscular.", "categoria": "Musculação", "nivel": "Intermediário" }
+  ],
+  "ranking": [
+    { "id": 1, "nome": "Fernanda Lopes", "turma": "Ensino Médio II", "pontos": 625, "avatar": "😊" },
+    { "id": 2, "nome": "Pedro Silva", "turma": "Ensino Médio I", "pontos": 540, "avatar": "😊" },
+    { "id": 3, "nome": "Marina Costa", "turma": "Ensino Médio II", "pontos": 480, "avatar": "😊" }
+  ],
+  "recados": [
+    { "id": 1, "nome": "Fernanda Lopes", "mensagem": "Te vejo na ginástica hj? Bj :*", "data": "2025-04-25", "avatar": "😊" },
+    { "id": 2, "nome": "Pedro Silva", "mensagem": "Alguém quer jogar futebol hoje?", "data": "2025-04-24", "avatar": "😊" },
+    { "id": 3, "nome": "Marina Costa", "mensagem": "Parabéns para todos no desafio de hoje!", "data": "2025-04-23", "avatar": "😊" }
+  ]
+}
