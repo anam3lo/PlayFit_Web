@@ -261,6 +261,49 @@
   background-color: #E5E7EB !important;
 }
 
+/* Ícones de navegação */
+.nav-icons {
+  display: flex !important;
+  gap: 0.5rem !important;
+}
+
+.nav-icon {
+  width: 2.5rem !important;
+  height: 2.5rem !important;
+  border-radius: 0.5rem !important;
+  background-color: #F9FAFB !important;
+  color: #6B7280 !important;
+  border: 1px solid #E5E7EB !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.2s ease !important;
+  cursor: pointer !important;
+  position: relative !important;
+}
+
+.nav-icon:hover {
+  background-color: #FF4B4B !important;
+  color: #FFFFFF !important;
+  border-color: #FF4B4B !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(255, 75, 75, 0.3) !important;
+}
+
+.nav-icon.active {
+  background-color: #FF4B4B !important;
+  color: #FFFFFF !important;
+  border-color: #FF4B4B !important;
+  box-shadow: 0 2px 8px rgba(255, 75, 75, 0.2) !important;
+}
+
+.nav-icon.active:hover {
+  background-color: #E53E3E !important;
+  border-color: #E53E3E !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(229, 62, 62, 0.4) !important;
+}
+
 /* Seções */
 .section {
   margin-bottom: 2rem !important;
@@ -338,6 +381,142 @@
   border-color: #A0A0A0 !important;
   box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.15) !important;
   transform: translateY(-1px) !important;
+}
+
+/* Carrossel */
+.carousel-container {
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 12px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 1rem 0 !important;
+  padding: 0.5rem !important;
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.carousel {
+  display: flex !important;
+  overflow-x: auto !important;
+  scroll-behavior: smooth !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  padding: 1rem 0.5rem !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  flex-wrap: nowrap !important;
+  gap: 0.5rem !important;
+}
+
+.carousel::-webkit-scrollbar {
+  display: none !important;
+}
+
+.carousel .card-horizontal,
+.carousel .card {
+  flex: 0 0 350px !important;
+  width: 350px !important;
+  margin-right: 2rem !important;
+  margin-left: 0.5rem !important;
+  margin-top: 0.5rem !important;
+  margin-bottom: 0.5rem !important;
+  min-width: 350px !important;
+  max-width: 350px !important;
+  background-color: #FFFFFF !important;
+  border-radius: 16px !important;
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1) !important;
+  border: 1px solid #E5E7EB !important;
+  border-right: 2px solid #D1D5DB !important;
+  padding: 1rem !important;
+  transition: all 0.2s ease !important;
+  position: relative !important;
+}
+
+.carousel .card-horizontal:hover,
+.carousel .card:hover {
+  border-color: #D1D5DB !important;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.15) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Indicadores de scroll dinâmicos */
+.carousel-indicator {
+  position: absolute !important;
+  top: 0 !important;
+  width: 30px !important;
+  height: 100% !important;
+  cursor: pointer !important;
+  z-index: 1 !important;
+  transition: opacity 0.3s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.carousel-indicator-left {
+  left: 0 !important;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.9), transparent) !important;
+}
+
+.carousel-indicator-right {
+  right: 0 !important;
+  background: linear-gradient(to left, rgba(255, 255, 255, 0.9), transparent) !important;
+}
+
+.carousel-indicator.hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.carousel-indicator:hover {
+  background: linear-gradient(to right, rgba(255, 255, 255, 1), transparent) !important;
+}
+
+.carousel-indicator-left:hover {
+  background: linear-gradient(to right, rgba(255, 255, 255, 1), transparent) !important;
+}
+
+.carousel-indicator-right:hover {
+  background: linear-gradient(to left, rgba(255, 255, 255, 1), transparent) !important;
+}
+
+/* Botões de navegação do carrossel */
+.carousel-nav {
+  position: absolute !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid #E5E7EB !important;
+  border-radius: 50% !important;
+  width: 40px !important;
+  height: 40px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  z-index: 2 !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+}
+
+.carousel-nav:hover {
+  background: #FFFFFF !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15) !important;
+}
+
+.carousel-nav-left {
+  left: 10px !important;
+}
+
+.carousel-nav-right {
+  right: 10px !important;
+}
+
+.carousel-nav:disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
 }
 
 .card-horizontal {

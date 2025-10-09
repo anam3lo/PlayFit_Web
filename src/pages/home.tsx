@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import NavigationIcons from '../components/NavigationIcons';
 
 interface Usuario {
   id: number;
@@ -48,6 +49,8 @@ export default function Home() {
   const [ranking, setRanking] = useState<Ranking[]>([]);
   const [recados, setRecados] = useState<Recado[]>([]);
   const [loading, setLoading] = useState(true);
+  const [aulasScrollState, setAulasScrollState] = useState({ canScrollLeft: false, canScrollRight: true });
+  const [desafiosScrollState, setDesafiosScrollState] = useState({ canScrollLeft: false, canScrollRight: true });
 
   useEffect(() => {
     // Verificar se há usuário logado
@@ -84,7 +87,7 @@ export default function Home() {
         } else {
           // Dados mockados como fallback
           setRanking([
-            { id: 1, nome: "Fernanda Lopes", turma: "Ensino Médio II", pontos: 625, avatar: "😊" },
+            { id: 1, nome: "Alice Campos", turma: "Ensino Médio II", pontos: 1250, avatar: "😊" },
             { id: 2, nome: "Pedro Silva", turma: "Ensino Médio I", pontos: 540, avatar: "😊" }
           ]);
           setRecados([
@@ -95,7 +98,7 @@ export default function Home() {
         console.error('Erro ao carregar dados:', error);
         // Dados mockados como fallback em caso de erro
         setRanking([
-          { id: 1, nome: "Fernanda Lopes", turma: "Ensino Médio II", pontos: 625, avatar: "😊" }
+          { id: 1, nome: "Alice Campos", turma: "Ensino Médio II", pontos: 1250, avatar: "😊" }
         ]);
         setRecados([
           { id: 1, nome: "Fernanda Lopes", mensagem: "Te vejo na ginástica hj? Bj :*", data: "2025-04-25", avatar: "😊" }
@@ -108,10 +111,244 @@ export default function Home() {
     carregarDados();
   }, []);
 
+  // Inicializar estado dos indicadores após o carregamento
+  useEffect(() => {
+    if (!loading) {
+      // Aguardar um pouco para garantir que o DOM foi renderizado
+      setTimeout(() => {
+        const aulasCarousel = document.getElementById('aulas-carousel');
+        const desafiosCarousel = document.getElementById('desafios-carousel');
+        
+        console.log('=== INICIALIZAÇÃO DOS CARROSSÉIS ===');
+        console.log('Aulas carousel:', aulasCarousel);
+        console.log('Desafios carousel:', desafiosCarousel);
+        
+        if (aulasCarousel) {
+          console.log('Aulas - ScrollWidth:', aulasCarousel.scrollWidth, 'ClientWidth:', aulasCarousel.clientWidth);
+          // Remover classes CSS e aplicar estilos inline
+          const containerWidth = aulasCarousel.parentElement?.clientWidth || 800;
+          aulasCarousel.className = '';
+          aulasCarousel.style.cssText = `
+            width: ${containerWidth}px !important;
+            max-width: ${containerWidth}px !important;
+            overflow-x: auto !important;
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            scroll-behavior: smooth !important;
+            padding: 0.5rem 0 !important;
+            position: relative !important;
+            box-sizing: border-box !important;
+          `;
+          
+          // Remover classes dos cards
+          const cards = aulasCarousel.querySelectorAll('.card-horizontal, .card');
+          cards.forEach((card: any) => {
+            card.className = '';
+            card.style.cssText = `
+              flex: 0 0 350px !important;
+              width: 350px !important;
+              min-width: 350px !important;
+              max-width: 350px !important;
+              margin-right: 2rem !important;
+              margin-left: 0.5rem !important;
+              margin-top: 0.5rem !important;
+              margin-bottom: 0.5rem !important;
+              padding: 1rem !important;
+              background-color: #FFFFFF !important;
+              border-radius: 16px !important;
+              box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1) !important;
+              border: 1px solid #E5E7EB !important;
+              border-right: 2px solid #D1D5DB !important;
+              box-sizing: border-box !important;
+              display: block !important;
+            `;
+          });
+          
+          aulasCarousel.offsetHeight; // Força reflow
+          console.log('Aulas após forçar - ScrollWidth:', aulasCarousel.scrollWidth, 'ClientWidth:', aulasCarousel.clientWidth);
+          updateScrollState(aulasCarousel, setAulasScrollState);
+        }
+        if (desafiosCarousel) {
+          console.log('Desafios - ScrollWidth:', desafiosCarousel.scrollWidth, 'ClientWidth:', desafiosCarousel.clientWidth);
+          // Remover classes CSS e aplicar estilos inline
+          const containerWidth = desafiosCarousel.parentElement?.clientWidth || 800;
+          desafiosCarousel.className = '';
+          desafiosCarousel.style.cssText = `
+            width: ${containerWidth}px !important;
+            max-width: ${containerWidth}px !important;
+            overflow-x: auto !important;
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            scroll-behavior: smooth !important;
+            padding: 0.5rem 0 !important;
+            position: relative !important;
+            box-sizing: border-box !important;
+          `;
+          
+          // Remover classes dos cards
+          const cards = desafiosCarousel.querySelectorAll('.card-horizontal, .card');
+          cards.forEach((card: any) => {
+            card.className = '';
+            card.style.cssText = `
+              flex: 0 0 350px !important;
+              width: 350px !important;
+              min-width: 350px !important;
+              max-width: 350px !important;
+              margin-right: 2rem !important;
+              margin-left: 0.5rem !important;
+              margin-top: 0.5rem !important;
+              margin-bottom: 0.5rem !important;
+              padding: 1rem !important;
+              background-color: #FFFFFF !important;
+              border-radius: 16px !important;
+              box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1) !important;
+              border: 1px solid #E5E7EB !important;
+              border-right: 2px solid #D1D5DB !important;
+              box-sizing: border-box !important;
+              display: block !important;
+            `;
+          });
+          
+          desafiosCarousel.offsetHeight; // Força reflow
+          console.log('Desafios após forçar - ScrollWidth:', desafiosCarousel.scrollWidth, 'ClientWidth:', desafiosCarousel.clientWidth);
+          updateScrollState(desafiosCarousel, setDesafiosScrollState);
+        }
+      }, 500);
+    }
+  }, [loading]);
+
 
   const handleLogout = () => {
     localStorage.removeItem('usuario');
     window.location.href = '/login';
+  };
+
+  const updateScrollState = (carousel: HTMLElement, setScrollState: React.Dispatch<React.SetStateAction<{canScrollLeft: boolean, canScrollRight: boolean}>>) => {
+    const { scrollLeft, scrollWidth, clientWidth } = carousel;
+    const canScrollLeft = scrollLeft > 10; // Margem de 10px para permitir retorno
+    const canScrollRight = scrollLeft < scrollWidth - clientWidth - 10; // Margem de 10px para permitir avanço
+    setScrollState({ canScrollLeft, canScrollRight });
+  };
+
+  const handleScroll = (carouselId: string, setScrollState: React.Dispatch<React.SetStateAction<{canScrollLeft: boolean, canScrollRight: boolean}>>) => {
+    const carousel = document.getElementById(carouselId);
+    if (carousel) {
+      updateScrollState(carousel, setScrollState);
+    }
+  };
+
+  const scrollCarousel = (carouselId: string, direction: 'left' | 'right', setScrollState: React.Dispatch<React.SetStateAction<{canScrollLeft: boolean, canScrollRight: boolean}>>) => {
+    const carousel = document.getElementById(carouselId);
+    console.log('=== DEBUG SCROLL ===');
+    console.log('Carousel ID:', carouselId);
+    console.log('Elemento encontrado:', carousel);
+    
+    if (carousel) {
+      const scrollAmount = 320;
+      console.log('Scroll atual ANTES:', carousel.scrollLeft);
+      console.log('ScrollWidth:', carousel.scrollWidth);
+      console.log('ClientWidth:', carousel.clientWidth);
+      console.log('Pode rolar?', carousel.scrollWidth > carousel.clientWidth);
+      
+      // Verificar se há overflow
+      if (carousel.scrollWidth <= carousel.clientWidth) {
+        console.log('❌ PROBLEMA: Não há overflow para rolar!');
+        console.log('Largura total dos cards:', carousel.scrollWidth);
+        console.log('Largura do container:', carousel.clientWidth);
+        
+        // Forçar largura fixa do container para criar overflow
+        const containerWidth = carousel.parentElement?.clientWidth || 800;
+        
+        // Remover todas as classes CSS e aplicar estilos inline
+        carousel.className = '';
+        carousel.style.cssText = `
+          width: ${containerWidth}px !important;
+          max-width: ${containerWidth}px !important;
+          overflow-x: auto !important;
+          display: flex !important;
+          flex-wrap: nowrap !important;
+          scroll-behavior: smooth !important;
+          padding: 0.5rem 0 !important;
+          position: relative !important;
+          box-sizing: border-box !important;
+        `;
+        
+        // Forçar largura dos cards e remover classes
+        const cards = carousel.querySelectorAll('.card-horizontal, .card');
+        cards.forEach((card: any) => {
+          card.className = '';
+          card.style.cssText = `
+            flex: 0 0 350px !important;
+            width: 350px !important;
+            min-width: 350px !important;
+            max-width: 350px !important;
+            margin-right: 2rem !important;
+            margin-left: 0.5rem !important;
+            margin-top: 0.5rem !important;
+            margin-bottom: 0.5rem !important;
+            padding: 1rem !important;
+            background-color: #FFFFFF !important;
+            border-radius: 16px !important;
+            box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1) !important;
+            border: 1px solid #E5E7EB !important;
+            border-right: 2px solid #D1D5DB !important;
+            box-sizing: border-box !important;
+            display: block !important;
+          `;
+        });
+        
+        console.log('Container width forçado para:', containerWidth);
+        
+        // Forçar recálculo do layout
+        carousel.offsetHeight; // Força reflow
+        
+        // Aguardar e verificar novamente
+        setTimeout(() => {
+          console.log('Após forçar layout - ScrollWidth:', carousel.scrollWidth, 'ClientWidth:', carousel.clientWidth);
+          
+          // Se ainda não há overflow, forçar scroll direto
+          if (carousel.scrollWidth > carousel.clientWidth) {
+            console.log('✅ Agora há overflow! Tentando rolar...');
+            if (direction === 'left') {
+              carousel.scrollLeft = Math.max(0, carousel.scrollLeft - scrollAmount);
+            } else {
+              carousel.scrollLeft = Math.min(carousel.scrollWidth - carousel.clientWidth, carousel.scrollLeft + scrollAmount);
+            }
+            updateScrollState(carousel, setScrollState);
+          } else {
+            console.log('❌ Ainda não há overflow após forçar layout');
+            console.log('Número de cards:', cards.length);
+            console.log('Largura estimada:', cards.length * 365); // 350px + 15px margin
+            
+            // Forçar scroll mesmo sem overflow (para teste)
+            console.log('🔄 Forçando scroll mesmo sem overflow...');
+            if (direction === 'left') {
+              carousel.scrollLeft = Math.max(0, carousel.scrollLeft - scrollAmount);
+            } else {
+              carousel.scrollLeft = carousel.scrollLeft + scrollAmount;
+            }
+            updateScrollState(carousel, setScrollState);
+          }
+        }, 200);
+        return;
+      }
+      
+      if (direction === 'left') {
+        console.log('⬅️ Rolando para ESQUERDA');
+        carousel.scrollLeft = Math.max(0, carousel.scrollLeft - scrollAmount);
+      } else {
+        console.log('➡️ Rolando para DIREITA');
+        carousel.scrollLeft = Math.min(carousel.scrollWidth - carousel.clientWidth, carousel.scrollLeft + scrollAmount);
+      }
+      
+      // Verificar scroll após um delay
+      setTimeout(() => {
+        console.log('Scroll atual DEPOIS:', carousel.scrollLeft);
+        updateScrollState(carousel, setScrollState);
+      }, 100);
+    } else {
+      console.error('❌ Carrossel não encontrado:', carouselId);
+    }
   };
 
   if (loading) {
@@ -157,50 +394,9 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Botões de filtro */}
-          <div className="flex">
-            <button className="btn-filter active">
-              Principais esportes
-            </button>
-            <button className="btn-filter">
-              Tutoriais de Exercícios
-            </button>
-            <button className="btn-filter">
-              Desafios da turma
-            </button>
-            <button className="btn-filter">
-              Mural de recados
-            </button>
-          </div>
 
           {/* Ícones de navegação */}
-          <div className="nav-icons">
-            <button className="nav-icon active">
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
-              </svg>
-            </button>
-            <button className="nav-icon">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-            </button>
-            <button className="nav-icon">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
-              </svg>
-            </button>
-            <button className="nav-icon">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-              </svg>
-            </button>
-            <button className="nav-icon">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-              </svg>
-            </button>
-          </div>
+          <NavigationIcons activeIcon="home" />
 
           {/* Avatar do usuário e informações */}
           <div className="flex items-center space-x-3">
@@ -230,16 +426,15 @@ export default function Home() {
                 Hoje, {new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long' })}.
               </span>
             </div>
-            <button 
-              onClick={handleLogout}
-              className="relative p-2 text-gray-600 hover:text-red-500 transition-colors"
-              title="Sair"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-              </svg>
-              <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full"></span>
-            </button>
+             <button 
+               onClick={handleLogout}
+               className="relative p-2 text-gray-600 hover:text-red-500 transition-colors flex items-center justify-center"
+               title="Sair"
+             >
+               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+               </svg>
+             </button>
           </div>
         </div>
       </header>
@@ -250,7 +445,37 @@ export default function Home() {
         <div className="section">
           <h2 className="section-title">Suas aulas</h2>
           <div className="carousel-container">
-            <div className="carousel">
+            <div 
+              className={`carousel-indicator carousel-indicator-left ${!aulasScrollState.canScrollLeft ? 'hidden' : ''}`}
+              onClick={() => scrollCarousel('aulas-carousel', 'left', setAulasScrollState)}
+              title="Rolar para esquerda"
+            ></div>
+            <div 
+              className={`carousel-indicator carousel-indicator-right ${!aulasScrollState.canScrollRight ? 'hidden' : ''}`}
+              onClick={() => scrollCarousel('aulas-carousel', 'right', setAulasScrollState)}
+              title="Rolar para direita"
+            ></div>
+            <button 
+              className="carousel-nav carousel-nav-left"
+              onClick={() => scrollCarousel('aulas-carousel', 'left', setAulasScrollState)}
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button 
+              className="carousel-nav carousel-nav-right"
+              onClick={() => scrollCarousel('aulas-carousel', 'right', setAulasScrollState)}
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+            <div 
+              id="aulas-carousel"
+              className="carousel"
+              onScroll={() => handleScroll('aulas-carousel', setAulasScrollState)}
+            >
               {/* Card 1 - Handebol */}
               <div className="card-horizontal">
                 <div className="flex flex-col h-full">
@@ -274,7 +499,10 @@ export default function Home() {
                     <button className="btn-card">
                       Agendado
                     </button>
-                    <button className="btn-outline">
+                    <button 
+                      className="btn-outline"
+                      onClick={() => window.location.href = '/aula-detalhes'}
+                    >
                       Ver mais
                     </button>
                   </div>
@@ -304,7 +532,10 @@ export default function Home() {
                     <button className="btn-card">
                       Agendado
                     </button>
-                    <button className="btn-outline">
+                    <button 
+                      className="btn-outline"
+                      onClick={() => window.location.href = '/aula-detalhes'}
+                    >
                       Ver mais
                     </button>
                   </div>
@@ -334,7 +565,10 @@ export default function Home() {
                     <button className="btn-card">
                       Agendado
                     </button>
-                    <button className="btn-outline">
+                    <button 
+                      className="btn-outline"
+                      onClick={() => window.location.href = '/aula-detalhes'}
+                    >
                       Ver mais
                     </button>
                   </div>
@@ -364,7 +598,10 @@ export default function Home() {
                     <button className="btn-card">
                       Agendado
                     </button>
-                    <button className="btn-outline">
+                    <button 
+                      className="btn-outline"
+                      onClick={() => window.location.href = '/aula-detalhes'}
+                    >
                       Ver mais
                     </button>
                   </div>
@@ -394,7 +631,10 @@ export default function Home() {
                     <button className="btn-card">
                       Agendado
                     </button>
-                    <button className="btn-outline">
+                    <button 
+                      className="btn-outline"
+                      onClick={() => window.location.href = '/aula-detalhes'}
+                    >
                       Ver mais
                     </button>
                   </div>
@@ -424,7 +664,76 @@ export default function Home() {
                     <button className="btn-card">
                       Agendado
                     </button>
-                    <button className="btn-outline">
+                    <button 
+                      className="btn-outline"
+                      onClick={() => window.location.href = '/aula-detalhes'}
+                    >
+                      Ver mais
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Card 7 - Tênis */}
+              <div className="card-horizontal">
+                <div className="flex flex-col h-full">
+                  <div className="flex items-start space-x-3 mb-3">
+                    <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                      <span className="text-lg">🎾</span>
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-lg text-black mb-2">Tênis</h3>
+                      <p className="text-small mb-3">Professora Maria</p>
+                    </div>
+                  </div>
+                  <div className="flex space-x-3 mb-3">
+                    <span className="status-badge status-scheduled">Tênis</span>
+                    <span className="status-badge status-scheduled">Intermediário</span>
+                  </div>
+                  <p className="text-small mb-4">
+                    30 Mai. - 16:30 - Quadra 5 (Presencial)
+                  </p>
+                  <div className="flex space-x-4 mt-auto">
+                    <button className="btn-card">
+                      Agendado
+                    </button>
+                    <button 
+                      className="btn-outline"
+                      onClick={() => window.location.href = '/aula-detalhes'}
+                    >
+                      Ver mais
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Card 8 - Atletismo */}
+              <div className="card-horizontal">
+                <div className="flex flex-col h-full">
+                  <div className="flex items-start space-x-3 mb-3">
+                    <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0">
+                      <span className="text-lg">🏃‍♀️</span>
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-lg text-black mb-2">Atletismo</h3>
+                      <p className="text-small mb-3">Professor Roberto</p>
+                    </div>
+                  </div>
+                  <div className="flex space-x-3 mb-3">
+                    <span className="status-badge status-scheduled">Atletismo</span>
+                    <span className="status-badge status-scheduled">Avançado</span>
+                  </div>
+                  <p className="text-small mb-4">
+                    02 Jun. - 07:00 - Pista de Atletismo (Presencial)
+                  </p>
+                  <div className="flex space-x-4 mt-auto">
+                    <button className="btn-card">
+                      Agendado
+                    </button>
+                    <button 
+                      className="btn-outline"
+                      onClick={() => window.location.href = '/aula-detalhes'}
+                    >
                       Ver mais
                     </button>
                   </div>
@@ -438,7 +747,37 @@ export default function Home() {
         <div className="section">
           <h2 className="section-title">Seus desafios</h2>
           <div className="carousel-container">
-            <div className="carousel">
+            <div 
+              className={`carousel-indicator carousel-indicator-left ${!desafiosScrollState.canScrollLeft ? 'hidden' : ''}`}
+              onClick={() => scrollCarousel('desafios-carousel', 'left', setDesafiosScrollState)}
+              title="Rolar para esquerda"
+            ></div>
+            <div 
+              className={`carousel-indicator carousel-indicator-right ${!desafiosScrollState.canScrollRight ? 'hidden' : ''}`}
+              onClick={() => scrollCarousel('desafios-carousel', 'right', setDesafiosScrollState)}
+              title="Rolar para direita"
+            ></div>
+            <button 
+              className="carousel-nav carousel-nav-left"
+              onClick={() => scrollCarousel('desafios-carousel', 'left', setDesafiosScrollState)}
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button 
+              className="carousel-nav carousel-nav-right"
+              onClick={() => scrollCarousel('desafios-carousel', 'right', setDesafiosScrollState)}
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+            <div 
+              id="desafios-carousel"
+              className="carousel"
+              onScroll={() => handleScroll('desafios-carousel', setDesafiosScrollState)}
+            >
               {/* Card 1 - Set de embaixadinhas */}
               <div className="card">
                 <div className="h-32 bg-gray-200 rounded-lg mb-4 flex items-center justify-center">
@@ -450,9 +789,12 @@ export default function Home() {
                 </div>
                 <h3 className="text-lg text-black mb-3">Set de embaixadinhas</h3>
                 <p className="text-small mb-4">
-                  Mostre suas habilidades com a bola! Faça o máximo de embaixadinhas <br></br>sem deixar cair e marque pontos para sua turma. Desafio online, participe!
+                  Mostre suas habilidades com a bola! Faça o máximo de embaixadinhas sem deixar cair e marque pontos para sua turma. Desafio online, participe!
                 </p>
-                <button className="btn-card w-full">
+                <button 
+                  className="btn-card w-full"
+                  onClick={() => window.location.href = '/desafio-detalhes'}
+                >
                   Leia mais aqui
                 </button>
               </div>
@@ -470,7 +812,10 @@ export default function Home() {
                 <p className="text-small mb-4">
                   Teste seu fôlego e resistência! Veja quem corre <br></br>mais tempo sem parar. Desafio presencial na pista da escola.
                 </p>
-                <button className="btn-card w-full">
+                <button 
+                  className="btn-card w-full"
+                  onClick={() => window.location.href = '/desafio-detalhes'}
+                >
                   Leia mais aqui
                 </button>
               </div>
@@ -488,7 +833,10 @@ export default function Home() {
                 <p className="text-small mb-4">
                   Desafio de força! Faça o máximo de flexões em 1 minuto. <br></br>Grave um vídeo e compartilhe com a turma.
                 </p>
-                <button className="btn-card w-full">
+                <button 
+                  className="btn-card w-full"
+                  onClick={() => window.location.href = '/desafio-detalhes'}
+                >
                   Leia mais aqui
                 </button>
               </div>
@@ -506,7 +854,10 @@ export default function Home() {
                 <p className="text-small mb-4">
                   Nade 50 metros no estilo livre no menor tempo possível. <br></br>Desafio na piscina da escola com cronômetro.
                 </p>
-                <button className="btn-card w-full">
+                <button 
+                  className="btn-card w-full"
+                  onClick={() => window.location.href = '/desafio-detalhes'}
+                >
                   Leia mais aqui
                 </button>
               </div>
@@ -524,7 +875,10 @@ export default function Home() {
                 <p className="text-small mb-4">
                   Acerte 10 arremessos de 3 pontos em 5 minutos. <br></br>Desafio na quadra de basquete com pontuação especial.
                 </p>
-                <button className="btn-card w-full">
+                <button 
+                  className="btn-card w-full"
+                  onClick={() => window.location.href = '/desafio-detalhes'}
+                >
                   Leia mais aqui
                 </button>
               </div>
@@ -542,7 +896,52 @@ export default function Home() {
                 <p className="text-small mb-4">
                   Faça 15 saques válidos consecutivos por cima da rede. <br></br>Desafio técnico para aperfeiçoar o fundamento.
                 </p>
-                <button className="btn-card w-full">
+                <button 
+                  className="btn-card w-full"
+                  onClick={() => window.location.href = '/desafio-detalhes'}
+                >
+                  Leia mais aqui
+                </button>
+              </div>
+
+              {/* Card 7 - Salto em altura */}
+              <div className="card">
+                <div className="h-32 bg-gray-200 rounded-lg mb-4 flex items-center justify-center">
+                  <span className="text-4xl">🤸‍♂️</span>
+                </div>
+                <div className="flex space-x-2 mb-3">
+                  <span className="status-badge status-scheduled">Médio</span>
+                  <span className="status-badge status-scheduled">Atletismo</span>
+                </div>
+                <h3 className="text-lg text-black mb-3">Salto em altura</h3>
+                <p className="text-small mb-4">
+                  Salte a maior altura possível sem derrubar a barra. <br></br>Desafio de técnica e força.
+                </p>
+                <button 
+                  className="btn-card w-full"
+                  onClick={() => window.location.href = '/desafio-detalhes'}
+                >
+                  Leia mais aqui
+                </button>
+              </div>
+
+              {/* Card 8 - Arremesso de peso */}
+              <div className="card">
+                <div className="h-32 bg-gray-200 rounded-lg mb-4 flex items-center justify-center">
+                  <span className="text-4xl">🏋️‍♀️</span>
+                </div>
+                <div className="flex space-x-2 mb-3">
+                  <span className="status-badge status-scheduled">Avançado</span>
+                  <span className="status-badge status-scheduled">Atletismo</span>
+                </div>
+                <h3 className="text-lg text-black mb-3">Arremesso de peso</h3>
+                <p className="text-small mb-4">
+                  Arremesse o peso o mais longe possível. <br></br>Desafio de força e técnica.
+                </p>
+                <button 
+                  className="btn-card w-full"
+                  onClick={() => window.location.href = '/desafio-detalhes'}
+                >
                   Leia mais aqui
                 </button>
               </div>
@@ -552,23 +951,29 @@ export default function Home() {
 
         {/* Grid inferior */}
         <div className="grid-3-cols">
-          {/* Ranking */}
-          <div className="card">
-            <h3 className="section-title">Ranking</h3>
-            <div className="space-y-3">
-              {ranking.map((item) => (
-                <div key={item.id} className="ranking-item flex items-center space-x-3">
-                  <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
-                    <span className="text-sm">😊</span>
-                  </div>
-                  <div>
-                    <h4 className="text-sm text-black">{item.nome}</h4>
-                    <p className="text-small">{item.turma} - {item.pontos} pontos</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+           {/* Ranking */}
+           <div className="card">
+             <h3 className="section-title">Ranking</h3>
+             <div className="space-y-3">
+               {ranking.map((item) => (
+                 <div key={item.id} className="ranking-item flex items-center space-x-3">
+                   <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                     <span className="text-sm">😊</span>
+                   </div>
+                   <div>
+                     <h4 className="text-sm text-black">{item.nome}</h4>
+                     <p className="text-small">{item.turma} - {item.pontos} pontos</p>
+                   </div>
+                 </div>
+               ))}
+             </div>
+             <button 
+               onClick={() => window.location.href = '/ranking'}
+               className="link-primary text-right block mt-4"
+             >
+               Ver tudo
+             </button>
+           </div>
 
           {/* Agenda de práticas */}
           <div className="card">
@@ -590,28 +995,14 @@ export default function Home() {
               <div className="date-item text-gray-600">27</div>
               <div className="date-item text-gray-600">28</div>
             </div>
-            <a href="#" className="link-primary text-right block">Ver tudo</a>
+            <button 
+              onClick={() => window.location.href = '/agenda'}
+              className="link-primary text-right block"
+            >
+              Ver tudo
+            </button>
           </div>
 
-          {/* Mural de recados */}
-          <div className="card">
-            <h3 className="section-title">Mural de recados</h3>
-            <div className="space-y-3">
-              {recados.map((recado) => (
-                <div key={recado.id} className="message-item flex items-center space-x-3">
-                  <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
-                    <span className="text-sm">{recado.avatar}</span>
-                  </div>
-                  <div>
-                    <h4 className="text-sm text-black">{recado.nome}</h4>
-                    <p className="text-small">{recado.mensagem}</p>
-                    <p className="text-small text-gray-500">{recado.data}</p>
-                  </div>
-                </div>
-              ))}
-              <a href="#" className="link-primary text-right block">Ver tudo</a>
-            </div>
-          </div>
         </div>
       </div>
     </div>
